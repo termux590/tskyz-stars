@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tskyz start | linktree</title>
+    <!-- Favicon -->
+    <link rel="icon" href="https://avatars.githubusercontent.com/u/128437900?v=4" type="image/x-icon">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* Black theme background dengan efek subtle */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: #000000;
+        }
+
+        /* Efek gradien halus */
+        .background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: radial-gradient(circle at 30% 50%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Efek garis halus */
+        .background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(45deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 20px);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Profile section - black theme */
+        .profile {
+            text-align: center;
+            margin: 40px 0 30px;
+        }
+
+        .profile-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 30px rgba(255,255,255,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            filter: grayscale(30%);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+            box-shadow: 0 0 40px rgba(255,255,255,0.2);
+        }
+
+        .profile-name {
+            margin-top: 20px;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .profile-bio {
+            margin-top: 8px;
+            color: rgba(255,255,255,0.6);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* STATS NAMA "tskyz start" - BIG AND BOLD */
+        .name-stats {
+            margin: 50px 0 40px;
+            text-align: center;
+        }
+
+        .name-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.2;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(255,255,255,0.5);
+            margin-bottom: 10px;
+        }
+
+        .name-subtitle {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: -1px;
+            text-transform: lowercase;
+            border-bottom: 2px solid rgba(255,255,255,0.2);
+            display: inline-block;
+            padding-bottom: 10px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        /* Decorative line */
+        .signature-line {
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            margin: 20px auto;
+        }
+
+        /* Links grid - ANIMASI SAMA TAPI BLACK THEME */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        /* ANIMASI KLIK YANG SAMA (dipertahankan) */
+        .link-card {
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 18px 22px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 50px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+            overflow: hidden;
+        }
+
+        /* EFEK HOVER SAMA */
+        .link-card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -10px rgba(255,255,255,0.2);
+        }
+
+        /* EFEK SHINE SAMA */
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .link-card:hover::before {
+            left: 100%;
+        }
+
+        /* EFEK IKON ROTATE SAMA */
+        .link-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.05);
+            border-radius: 30px;
+            margin-right: 18px;
+            font-size: 1.3rem;
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.4s;
+        }
+
+        .link-card:hover .link-icon {
+            transform: rotate(360deg);
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.3);
+        }
+
+        .link-text {
+            flex: 1;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .link-arrow {
+            color: rgba(255,255,255,0.3);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .link-card:hover .link-arrow {
+            transform: translateX(8px);
+            color: rgba(255,255,255,0.8);
+        }
+
+        /* Warna ikon tetap putih dengan opacity */
+        .link-github .link-icon { color: #ffffff; }
+        .link-tiktok .link-icon { color: #ffffff; }
+        .link-ai .link-icon { color: #ffffff; }
+        .link-saweria .link-icon { color: #ffffff; }
+        .link-wa-channel .link-icon { color: #ffffff; }
+        .link-wa .link-icon { color: #ffffff; }
+
+        /* Divider */
+        .divider {
+            text-align: center;
+            margin: 40px 0 30px;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            z-index: 1;
+        }
+
+        .divider span {
+            background: #0a0a0a;
+            padding: 0 20px;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Hashtag keren dengan efek glow */
+        .hashtag {
+            text-align: center;
+            margin: 40px 0 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hashtag span {
+            color: #ffffff;
+            -webkit-text-stroke: 0;
+            text-shadow: 0 0 20px rgba(255,255,255,0.5);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin: 50px 0 30px;
+            color: rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* Popup black theme */
+        .popup-overlay {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            visibility: hidden;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .popup-overlay:target {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .popup-card {
+            max-width: 400px;
+            width: 90%;
+            background: #111111;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 40px;
+            padding: 40px 30px;
+            position: relative;
+            box-shadow: 0 30px 60px -20px rgba(0,0,0,0.8);
+            transform: scale(0.9);
+            transition: all 0.3s;
+        }
+
+        .popup-overlay:target .popup-card {
+            transform: scale(1);
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 35px;
+            height: 35px;
+            background: rgba(255,255,255,0.05);
+            color: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .popup-close:hover {
+            background: rgba(255,255,255,0.1);
+            transform: rotate(90deg);
+            color: #ffffff;
+        }
+
+        .popup-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: block;
+            border: 3px solid #ffffff;
+            box-shadow: 0 0 40px rgba(255,255,255,0.2);
+            filter: grayscale(30%);
+        }
+
+        .popup-quote {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            line-height: 1.8;
+            margin: 25px 0;
+            font-size: 1rem;
+            font-weight: 500;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 20px 0;
+        }
+
+        .popup-quote strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .popup-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .popup-social a {
+            color: rgba(255,255,255,0.4);
+            font-size: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .popup-social a:hover {
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .name-title {
+                font-size: 2.5rem;
+            }
+            
+            .name-subtitle {
+                font-size: 1.3rem;
+            }
+            
+            .profile-name {
+                font-size: 1.8rem;
+            }
+            
+            .link-card {
+                padding: 15px 18px;
+            }
+            
+            .link-icon {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+
+    <div class="container">
+        <!-- Profile -->
+        <div class="profile">
+            <a href="#popup">
+                <img class="profile-image" src="https://i.imgur.com/9nL3FH3.jpeg" alt="tskyz start">
+            </a>
+            <div class="profile-name">tskyz start</div>
+            <div class="profile-bio">founder • creator • developer</div>
+        </div>
+
+        <!-- NAME STATS - TSKYZ START BIG -->
+        <div class="name-stats">
+            <div class="name-title">tskyz</div>
+            <div class="name-subtitle">start</div>
+            <div class="signature-line"></div>
+        </div>
+
+        <!-- Links grid - ANIMASI SAMA -->
+        <div class="links-grid">
+            <a href="https://github.com/termux590" target="_blank" class="link-card link-github">
+                <div class="link-icon"><i class="fab fa-github"></i></div>
+                <span class="link-text">GitHub</span>
+                <span class="link-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="https://www.tiktok.com/@padilah14padilah1" target="_blank" class="link-card link-tiktok">
+                <div class="link-icon"><i class="fab fa-tiktok"></i></div>
+                <span class="link-text">TikTok</span>
+                <span class="link-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="https://dardcor-ai.vercel.app/" target="_blank" class="link-card link-ai">
+                <div class="link-icon"><i class="fas fa-robot"></i></div>
+                <span class="link-text">Dardcor AI</span>
+                <span class="link-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="https://saweria.co/tskyz" target="_blank" class="link-card link-saweria">
+                <div class="link-icon"><i class="fas fa-coffee"></i></div>
+                <span class="link-text">Saweria</span>
+                <span class="link-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="https://whatsapp.com/channel/0029Vb6p9dk3wtb9swHEfd2c" target="_blank" class="link-card link-wa-channel">
+                <div class="link-icon"><i class="fab fa-whatsapp"></i></div>
+                <span class="link-text">WhatsApp Channel</span>
+                <span class="link-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+
+            <a href="https://chat.whatsapp.com/FD9AwzUzR8B7qfzWns61x2?mode=gi_t" target="_blank" class="link-card link-wa">
+                <div class="link-icon"><i class="fab fa-whatsapp"></i></div>
+                <span class="link-text">Grup WhatsApp</span>
+                <span class="link-arrow"><i class="fas fa-arrow-right"></i></span>
+            </a>
+        </div>
+
+        <!-- Divider -->
+        <div class="divider">
+            <span>connect</span>
+        </div>
+
+        <!-- Hashtag keren -->
+        <div class="hashtag">
+            <span>#</span>tskyz<span>_</span>start
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <i class="far fa-copyright"></i> 2026 tskyz start
+        </div>
+    </div>
+
+    <!-- Popup -->
+    <div class="popup-overlay" id="popup">
+        <div class="popup-card">
+            <a href="#" class="popup-close">&times;</a>
+            <img class="popup-img" src="https://avatars.githubusercontent.com/u/128437900?v=4" alt="tskyz start">
+            <div class="popup-quote">
+                "<strong>tskyz start</strong> - Jangan pernah menyerah, karena perjuangan adalah bagian dari proses menuju kesuksesan."
+            </div>
+            <div class="popup-social">
+                <a href="https://github.com/termux590" target="_blank"><i class="fab fa-github"></i></a>
+                <a href="https://tiktok.com/@padilah14padilah1" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <a href="https://wa.me/62882019175896" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
